@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b20" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23102c2d' stroke='%23e4c27a'/%3E%3Cpath d='m16 6 2.5 7.5L26 16l-7.5 2.5L16 26l-2.5-7.5L6 16l7.5-2.5z' fill='%23e4c27a'/%3E%3C/svg%3E" />
+  <title>Explore Kashmir — Paradise on Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Kashmir mountain and lake adventure game"></canvas>
+    <div class="world-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Explore Kashmir home"><span class="brand-mark">✦</span><span><b>EXPLORE</b><small>KASHMIR</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="regionLabel">DAL LAKE · SRINAGAR</span><span class="weather-pill" id="weatherLabel">☀  18°</span></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Toggle ambience">♫</button><button class="icon-btn" id="languageBtn" title="Change language">EN</button><button class="profile" id="profileBtn"><span class="avatar-mini">A</span><span class="profile-name">Aarav <small>Wanderer · Lv 1</small></span><span class="chevron">⌄</span></button></div>
+    </header>
+    <section class="left-rail">
+      <button class="rail-button active" data-panel="discover"><span>⌖</span><small>Explore</small></button>
+      <button class="rail-button" data-panel="map"><span>▧</span><small>Map</small></button>
+      <button class="rail-button" data-panel="journal"><span>▤</span><small>Journal</small></button>
+      <button class="rail-button" data-panel="home"><span>⌂</span><small>My home</small></button>
+    </section>
+    <section class="quest-card glass-card">
+      <div class="card-eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY <span class="quest-count">01 / 04</span></div>
+      <h1 id="questTitle">The lake awakens</h1>
+      <p id="questText">Walk to the wooden jetty and meet Gulzar, your shikara guide.</p>
+      <div class="quest-progress"><span id="questProgress"></span></div>
+      <div class="quest-footer"><span id="questStep">0 of 3 discoveries</span><button class="text-action" id="questFocus">TRACK <span>↗</span></button></div>
+    </section>
+    <section class="compass" aria-label="Compass"><span class="compass-n">N</span><span class="compass-arrow">➤</span><span class="compass-ring"></span></section>
+    <section class="mini-map glass-card"><div class="mini-map-head"><span>YOUR SURROUNDINGS</span><button id="expandMap" aria-label="Open map">↗</button></div><div class="mini-map-body"><div class="map-lake"></div><span class="map-label map-player">●</span><span class="map-label map-jetty">✦</span><span class="map-label map-village">⌂</span><span class="map-compass">N ↑</span></div><div class="map-legend"><i></i> You <i class="gold-dot"></i> Discovery</div></section>
+    <div class="right-actions"><button class="round-action" id="photoBtn"><span>◎</span><small>PHOTO</small></button><button class="round-action" id="emoteBtn"><span>☺</span><small>WAVE</small></button></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="interaction-prompt" id="interactionPrompt"><kbd>E</kbd><span>Talk to Gulzar</span></div>
+    <div class="mobile-controls" id="mobileControls"><div class="joystick" id="joystick"><span></span></div><button class="mobile-action" id="mobileInteract">E</button></div>
+    <footer class="bottom-hud"><div class="world-time"><span class="sun-icon" id="sunIcon">☀</span><span id="timeLabel">09:41 AM</span><span class="hud-divider"></span><span id="seasonLabel">SPRING · 18°C</span></div><div class="movement-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>to move</span><kbd class="hint-e">E</kbd><span>interact</span></div><button class="players-online" id="roomsBtn" title="Open room options"><span class="online-avatars"><i>R</i><i>M</i><i>+</i></span><span><b id="onlineCount">2</b> nearby explorers</span></button></footer>
+    <div class="modal-backdrop" id="modalBackdrop">
+      <section class="modal glass-card" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section>
+    </div>
+    <div class="photo-flash" id="photoFlash"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
