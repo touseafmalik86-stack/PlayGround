@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07120f" />
+  <title>KOSHUR CRICKET — The Pride of Kashmir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="A Himalayan cricket ground"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Koshur Cricket home"><span class="brand-mark">K</span><span><b>KOSHUR</b><small>CRICKET</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> LIVE FROM THE VALLEY <i></i> <span id="venueLabel">DAL LAKE GROUND · SRINAGAR</span></div>
+      <button class="icon-button" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="scorebug" id="scorebug" hidden>
+      <div class="score-team"><span class="team-crest">K</span><span class="team-name">KASHMIR XI<small id="inningsLabel">1ST INNINGS · T20</small></span></div>
+      <div class="score-main"><strong id="score">0<span>/</span>0</strong><small id="overs">0.0 OVERS</small></div>
+      <div class="score-extra"><span>CRR</span><b id="crr">0.00</b><i></i><span>REQ</span><b>—</b></div>
+    </section>
+    <div class="match-meta" id="matchMeta" hidden><span id="matchPhase">POWERPLAY</span><i></i><span id="difficultyLabel">PRO · 6 OVERS</span></div>
+    <aside class="commentary" id="commentary" hidden><span class="commentary-icon">✦</span><div><small>VALLEY RADIO</small><p id="commentaryText">The ground is alive. Here we go!</p></div></aside>
+    <div class="toast" id="toast"></div>
+    <section class="setup-card" id="setupCard">
+      <div class="eyebrow"><span></span> A GAME MADE OF HOME</div>
+      <h1>The Pride<br>of <em>Kashmir.</em></h1>
+      <p class="intro">Where the Himalayas watch every ball.</p>
+      <div class="setup-fields">
+        <label>GROUND<select id="groundSelect"><option>Dal Lake Ground · Srinagar</option><option>Handwara Hills · Kupwara</option><option>Jhelum Valley Oval · Baramulla</option><option>Apple Blossom Park · Anantnag</option></select></label>
+        <label>FORMAT<select id="formatSelect"><option value="T20">T20 · 6 overs</option><option value="ODI">ODI · 10 overs</option><option value="TEST">Test · 10 overs</option></select></label>
+      </div>
+      <div class="mode-row"><span>PLAY AS</span><button class="mode-choice active" data-mode="bat">BAT FIRST</button><button class="mode-choice" data-mode="bowl">BOWL FIRST</button></div>
+      <button class="play-button" id="playBtn"><span>STEP ONTO THE FIELD</span><b>↗</b></button>
+      <div class="setup-foot"><span>✦ &nbsp; ONE VALLEY. ONE GAME.</span><span>01 — 04</span></div>
+    </section>
+    <section class="game-controls" id="gameControls" hidden>
+      <div class="batter-tag"><span class="player-avatar">IA</span><div><b>IRFAN AHMAD</b><small>RIGHT HAND BAT · 12 <span>(8)</span></small></div></div>
+      <div class="shot-controls"><span class="control-hint">TIME YOUR SHOT <kbd>SPACE</kbd></span><div class="shot-buttons"><button class="shot-btn defend" data-shot="defend"><span>◉</span><b>DEFEND</b><small>1</small></button><button class="shot-btn drive" data-shot="drive"><span>↗</span><b>DRIVE</b><small>2</small></button><button class="shot-btn loft" data-shot="loft"><span>⌁</span><b>LOFT</b><small>3</small></button></div></div>
+      <div class="bowler-tag"><div><b>ADIL LONE</b><small>RIGHT ARM · 0—0</small></div><span class="bowler-avatar">AL</span></div>
+    </section>
+    <div class="lower-hud" id="lowerHud" hidden><span class="key-help"><kbd>←</kbd><kbd>→</kbd> AIM SHOT</span><div class="ball-dots" id="ballDots"></div><button id="pauseBtn" class="pause-btn">Ⅱ <span>PAUSE</span></button></div>
+    <section class="result-card" id="resultCard" hidden><span class="result-overline">THE VALLEY ROARS</span><strong id="resultTitle">FOUR!</strong><p id="resultDesc">Timed to perfection through the covers.</p><button id="nextBallBtn">NEXT BALL <b>→</b></button></section>
+    <section class="end-card" id="endCard" hidden><div class="eyebrow"><span></span> FULL TIME</div><h2 id="endTitle">A VALLEY VICTORY.</h2><p id="endDesc">A beautiful game, played with heart.</p><button class="play-button" id="againBtn"><span>PLAY AGAIN</span><b>↗</b></button></section>
+    <footer class="bottom-brand"><span>JK</span> <i>JAMMU & KASHMIR</i><b>·</b> <i>EST. IN THE VALLEY</i><span class="footer-right">BUILT FOR THE LOVE OF THE GAME</span></footer>
+    <div class="rotate-note">Rotate your device for the full match experience.</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
